@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ремонт и строительство в Карелии | Ильдар</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #ffffff;
+            color: #1e2a3e;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        :root {
+            --primary: #2b5e2f;
+            --primary-dark: #1e3a2a;
+            --primary-light: #eaf7e6;
+            --accent: #d98e2b;
+            --gray-bg: #f8fafc;
+            --text-muted: #334155;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+            padding: 14px 32px;
+            border-radius: 48px;
+            text-decoration: none;
+            transition: all 0.25s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 14px rgba(43, 94, 47, 0.2);
+        }
+        .btn:hover {
+            background-color: #1f4a23;
+            transform: translateY(-2px);
+        }
+        .btn-large {
+            padding: 16px 40px;
+            font-size: 1.1rem;
+        }
+
+        header {
+            background: white;
+            border-bottom: 1px solid #eef2f6;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(255,255,255,0.95);
+        }
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .logo h2 {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--primary-dark);
+        }
+        .logo span {
+            color: var(--accent);
+        }
+        .contact-header a {
+            font-weight: 700;
+            font-size: 1.3rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hero {
+            background: linear-gradient(110deg, #f9fef7 0%, #f0f7ed 100%);
+            padding: 70px 0 80px;
+        }
+        .hero-grid {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 40px;
+        }
+        .hero-content {
+            flex: 1.2;
+        }
+        .hero-badge {
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-weight: 600;
+            padding: 6px 16px;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+        .hero-content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+            color: #0b2b1f;
+        }
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin: 32px 0 20px;
+        }
+        .stat-item h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+        }
+        .hero-image {
+            flex: 0.9;
+            border-radius: 32px;
+            min-height: 380px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            justify-content: flex-start;
+            padding: 20px;
+            color: white;
+            font-weight: bold;
+            background-image: url('1.jpg');
+        }
+        .hero-image span {
+            background: rgba(0,0,0,0.6);
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+        }
+
+        .section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            color: #1e2a3a;
+            margin-bottom: 16px;
+        }
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            max-width: 720px;
+            margin: 0 auto 48px;
+            font-size: 1.1rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 28px;
+            padding: 32px 24px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            border: 1px solid #ecf3e9;
+            text-align: center;
+        }
+        .service-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+        }
+        .service-icon {
+            background: var(--primary-light);
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            margin: 0 auto 24px;
+        }
+        .service-icon i {
+            font-size: 2.2rem;
+            color: var(--primary);
+        }
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .why-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            background: var(--gray-bg);
+            border-radius: 48px;
+            padding: 48px 40px;
+        }
+        .why-item {
+            flex: 1;
+            min-width: 210px;
+            text-align: center;
+        }
+        .why-item i {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 20px;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 20px;
+        }
+        .step {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 20px;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+            border: 1px solid #e6ede3;
+        }
+        .step-number {
+            background: var(--primary);
+            width: 48px;
+            height: 48px;
+            color: white;
+            font-weight: 800;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            margin: 0 auto 20px;
+        }
+
+        .cta-section {
+            background: linear-gradient(125deg, #1f4026 0%, #0f2a1a 100%);
+            color: white;
+            border-radius: 48px;
+            margin: 40px auto;
+            padding: 60px 48px;
+            text-align: center;
+        }
+        .form-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+            max-width: 550px;
+            margin: 0 auto;
+        }
+        .form-group input {
+            flex: 2;
+            min-width: 220px;
+            padding: 14px 20px;
+            border-radius: 48px;
+            border: none;
+            font-size: 1rem;
+            outline: none;
+        }
+        .form-group button {
+            flex: 1;
+            background: var(--accent);
+        }
+
+        .reviews {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+        }
+        .review-card {
+            background: var(--gray-bg);
+            border-radius: 24px;
+            padding: 28px;
+            flex: 1;
+            min-width: 260px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 20px;
+        }
+        .gallery-item {
+            border-radius: 24px;
+            overflow: hidden;
+            height: 260px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.1);
+        }
+        .gallery-item:hover {
+            transform: scale(1.02);
+        }
+
+        .contact-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 48px;
+            background: white;
+            border-radius: 40px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.05);
+            padding: 48px;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            margin: 28px 0;
+        }
+        .contact-detail i {
+            font-size: 2rem;
+            color: var(--primary);
+            width: 48px;
+        }
+        .contact-detail a {
+            font-size: 1.6rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #1e2a3e;
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #dce8da;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            min-height: 260px;
+            text-align: center;
+            padding: 20px;
+        }
+
+        footer {
+            background: #f2f6f0;
+            padding: 32px 0;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 780px) {
+            .hero-content h1 { font-size: 2.2rem; }
+            .contact-detail a { font-size: 1.2rem; }
+        }
+        .small-note { font-size: 0.75rem; margin-top: 12px; opacity: 0.7; }
+        .price-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+        <div class="logo">
+            <h2>Ильдар<span>СтройКарелия</span></h2>
+            <p>ремонт и строительство в Петрозаводске и по всей Карелии</p>
+        </div>
+        <div class="contact-header">
+            <a href="tel:+79217937183"><i class="fas fa-phone-alt"></i> 8 (921) 793-71-83</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="hero-badge"><i class="fas fa-map-marker-alt"></i> Республика Карелия — качество и сроки</div>
+                <h1>Ремонт квартир и строительство домов «под ключ» в Карелии</h1>
+                <p>Дизайн, отделка, инженерные сети — полный цикл работ для вашего комфорта. Работаем в Петрозаводске, Кондопоге и районах Карелии.</p>
+                <div class="hero-stats">
+                    <div class="stat-item"><h3>7+ лет</h3><span>опыта в Карелии</span></div>
+                    <div class="stat-item"><h3>120+</h3><span>объектов сдано</span></div>
+                    <div class="stat-item"><h3>24 мес</h3><span>гарантия на работы</span></div>
+                </div>
+                <a href="#contactForm" class="btn btn-large"><i class="fas fa-calculator"></i> Получить смету и сроки</a>
+            </div>
+            <div class="hero-image">
+                <span>🏡 Наш объект | отделка премиум</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Что мы делаем профессионально</h2>
+            <div class="section-sub">От косметического ремонта до возведения коттеджей — под ключ или поэтапно</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-roller"></i></div>
+                    <h3>Отделка квартир</h3>
+                    <p>Черновая, чистовая, евроремонт. Штукатурка, стяжка, гипсокартон, декоративные покрытия.</p>
+                    <div class="price-tag">от 3 800 ₽/м²</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-home"></i></div>
+                    <h3>Строительство домов</h3>
+                    <p>Дома из газобетона, кирпича, дерева. Фундамент, кровля, фасады — полный цикл.</p>
+                    <div class="price-tag">индивидуальный расчет</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bath"></i></div>
+                    <h3>Санузлы "под ключ"</h3>
+                    <p>Гидроизоляция, плитка, сантехника, электрика. Быстро и без протечек.</p>
+                    <div class="price-tag">от 95 000 ₽</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-drafting-compass"></i></div>
+                    <h3>Дизайн интерьеров</h3>
+                    <p>Индивидуальные проекты, 3D-визуализация, подбор материалов с учётом карельского климата.</p>
+                    <div class="price-tag">от 2 000 ₽/м²</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top:0">
+        <div class="container">
+            <div class="why-grid">
+                <div class="why-item"><i class="fas fa-snowflake"></i><h4>Адаптация к климату</h4><p>Утеплители, фасады, отопление — работаем с учётом карельских морозов.</p></div>
+                <div class="why-item"><i class="fas fa-tools"></i><h4>Бригады и контроль</h4><p>Собственные прорабы, фиксированная смета, фотоотчеты по этапам.</p></div>
+                <div class="why-item"><i class="fas fa-hand-holding-usd"></i><h4>Цена/качество</h4><p>Закупка материалов без наценок, прямая работа с поставщиками в РФ и РК.</p></div>
+                <div class="why-item"><i class="fas fa-shield-alt"></i><h4>Гарантия 2 года</h4><p>Фиксируем в договоре, устраняем недочёты бесплатно.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background:#fefcf7">
+        <div class="container">
+            <h2 class="section-title">Как мы работаем</h2>
+            <div class="steps">
+                <div class="step"><div class="step-number">1</div><h4>Заявка или звонок</h4><p>Обсуждаем задачу, выезжаем на замер</p></div>
+                <div class="step"><div class="step-number">2</div><h4>Смета и договор</h4><p>Детальный расчет, фикс цены</p></div>
+                <div class="step"><div class="step-number">3</div><h4>Ремонт/стройка</h4><p>Чёткие сроки, контроль качества</p></div>
+                <div class="step"><div class="step-number">4</div><h4>Сдача объекта</h4><p>Подписание акта, гарантия</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALLERY - ваши фото 1.jpg, 2.jpg, 3.jpg, 4.jpg -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Наши проекты в Карелии</h2>
+            <div class="section-sub">Реальные фото строящихся и готовых объектов</div>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('1.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('2.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('3.jpg');"></div>
+                <div class="gallery-item" style="background-image: url('4.jpg');"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Наши клиенты о нас</h2>
+            <div class="reviews">
+                <div class="review-card"><i class="fas fa-quote-left"></i><p>«Ильдар и команда сделали ремонт в двушке в Петрозаводске. Сдали раньше срока, всё аккуратно. Рекомендую!»</p><h4>— Анна</h4></div>
+                <div class="review-card"><i class="fas fa-quote-left"></i><p>«Строили дом в Кондопоге. Ильдар лично курировал проект, помог с выбором материалов. Спасибо!»</p><h4>— Сергей и Елена</h4></div>
+                <div class="review-card"><i class="fas fa-quote-left"></i><p>«Отличное соотношение цены и качества. Всем довольны, обратимся снова.»</p><h4>— Михаил</h4></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container" id="contactForm">
+        <div class="cta-section">
+            <h2>Нужна консультация или замер?</h2>
+            <p>Оставьте заявку — подготовим смету и обсудим детали. Звонок по Карелии бесплатный.</p>
+            <form id="leadForm">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" id="nameInput" required>
+                    <input type="tel" placeholder="+7 (___) ___-__-__" id="phoneInput" required>
+                    <button type="submit" class="btn"><i class="fab fa-whatsapp"></i> Отправить</button>
+                </div>
+                <div class="small-note">Нажимая на кнопку, вы даете согласие на обработку данных.</div>
+            </form>
+        </div>
+    </div>
+
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h3>Свяжитесь с нами напрямую</h3>
+                    <p>Ильдар — ваш персональный менеджер. Отвечу на любые вопросы.</p>
+                    <div class="contact-detail">
+                        <i class="fas fa-mobile-alt"></i>
+                        <div><a href="tel:+79217937183">8 (921) 793-71-83</a><br><span>WhatsApp, Telegram, звонки</span></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-envelope"></i>
+                        <div><a href="mailto:ildar@kareliastroy.ru">ildar@kareliastroy.ru</a></div>
+                    </div>
+                    <div class="contact-detail">
+                        <i class="fas fa-map-pin"></i>
+                        <div>Петрозаводск, выезжаем по всей Карелии</div>
+                    </div>
+                </div>
+                <div class="map-placeholder">
+                    <i class="fas fa-tree" style="font-size: 3rem; margin-bottom: 12px;"></i>
+                    <span>📍 Карелия — наш дом</span>
+                    <p style="margin-top: 16px;">Петрозаводск, Кондопога, Олонец, Сортавала, Медвежьегорск</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2025 ИльдарСтройКарелия — отделка квартир и строительство домов в Карелии</p>
+    </div>
+</footer>
+
+<script>
+    const form = document.getElementById('leadForm');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('nameInput').value.trim();
+            const phone = document.getElementById('phoneInput').value.trim();
+            if(!name || !phone) {
+                alert("Пожалуйста, укажите имя и телефон");
+                return;
+            }
+            alert(`Спасибо, ${name}! Ильдар перезвонит вам на номер ${phone}.`);
+            document.getElementById('nameInput').value = '';
+            document.getElementById('phoneInput').value = '';
+        });
+    }
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if(href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if(target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth' });
+            }
+        });
+    });
+</script>
+</body>
+</html>
